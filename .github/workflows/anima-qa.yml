@@ -5,11 +5,14 @@ on:
     paths:
       - 'anima/**'
       - '.github/workflows/anima-qa.yml'
+concurrency:
+  group: anima-browser-qa
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
